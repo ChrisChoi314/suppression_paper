@@ -1,0 +1,93 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\graphicspath{{figs/}}
+\newcommand{\RepresentativePairDiagram}[3]{%
+  \begin{tikzpicture}[>=Latex,font=\large]
+    \coordinate (Earth) at (2,5.7);
+    \coordinate (A) at ($(Earth)+(0:1.9)$);
+    \pgfmathsetmacro{\LbDrawing}{1.9*(#2)/(#1)}
+    \pgfmathsetmacro{\SightlineAngle}{-#3}
+    \pgfmathsetmacro{\HalfAngle}{-#3/2}
+    \pgfmathsetmacro{\ArrowAngle}{-90-#3}
+    \coordinate (B) at ($(Earth)+(\SightlineAngle:\LbDrawing)$);
+
+    \draw[black!65,densely dashed,line width=.9pt] (Earth)--(A);
+    \draw[black!65,densely dashed,line width=.9pt] (Earth)--(B);
+
+\draw[black!80,line width=.8pt]
+  ($(Earth)+(0:.75)$)
+  arc[start angle=0,end angle=\SightlineAngle,radius=.75cm];
+
+    \draw[black!40,line width=.5pt]
+      ($(Earth)+(0,.4)$)--($(Earth)+(0,.85)$);
+    \draw[black!40,line width=.5pt]
+      ($(A)+(0,.4)$)--($(A)+(0,.85)$);
+    \draw[black!85,<->,line width=.9pt]
+      ($(Earth)+(0,.7)$)--($(A)+(0,.7)$)
+      node[midway,above=4pt] {$L_a=#1\,\mathrm{ly}$};
+
+    \coordinate (Eb) at ($(Earth)+(\ArrowAngle:.65)$);
+    \coordinate (Bb) at ($(B)+(\ArrowAngle:.65)$);
+    \draw[black!40,line width=.5pt]
+      ($(Earth)+(\ArrowAngle:.38)$)--($(Earth)+(\ArrowAngle:.82)$);
+    \draw[black!40,line width=.5pt]
+      ($(B)+(\ArrowAngle:.38)$)--($(B)+(\ArrowAngle:.82)$);
+    \draw[black!85,<->,line width=.9pt] (Eb)--(Bb)
+      node[midway,sloped,below=8pt] {$L_b=#2\,\mathrm{ly}$};
+
+    \begin{scope}[shift={(Earth)}]
+      \fill[blue!85!cyan] (0,0) circle (.3);
+      \begin{scope}
+        \clip (0,0) circle (.3);
+        \fill[green!75!yellow]
+          (-.26,.20)--(-.09,.27)--(.05,.17)--(.02,.08)--
+          (.12,.02)--(.04,-.09)--(-.04,-.10)--(-.11,.03)--
+          (-.24,.03)--cycle;
+        \fill[green!75!yellow]
+          (.20,.11)--(.32,.03)--(.24,-.11)--
+          (.11,-.24)--(.06,-.14)--(.15,-.03)--cycle;
+      \end{scope}
+      \draw[cyan!50!blue] (0,0) circle (.3);
+    \end{scope}
+    \node[anchor=east] at ($(Earth)+(-.4,0)$) {Earth};
+
+\pgfmathsetmacro{\BeamAngleInImage}{60}
+    \pgfmathsetmacro{\PulsarARotation}{180-\BeamAngleInImage}
+    \pgfmathsetmacro{\PulsarBRotation}{180+\SightlineAngle-\BeamAngleInImage}
+
+    \node[inner sep=0pt] at (A)
+      {\includegraphics[width=.75cm,angle=\PulsarARotation,origin=c]{pulsar_white_bg.png}};
+    \node[anchor=west] at ($(A)+(.45,.05)$) {Pulsar $a$};
+
+    \node[inner sep=0pt] at (B)
+      {\includegraphics[width=.75cm,angle=\PulsarBRotation,origin=c]{pulsar_white_bg.png}};
+    \node[anchor=west] at ($(B)+(.45,-.05)$) {Pulsar $b$};
+
+\node[font=\normalsize]
+  at ($(Earth)+(\HalfAngle:1.34)$) {$#3^\circ$};
+  \end{tikzpicture}%
+}
+\newcommand{\RepresentativeORFRow}[5]{%
+  \begin{minipage}[c]{.34\linewidth}
+    \textbf{(#1)}\par\smallskip
+    \centering
+    \resizebox{\linewidth}{!}{\RepresentativePairDiagram{#2}{#3}{#4}}%
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.64\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{#5}%
+  \end{minipage}\par
+}
+\begin{document}
+\begin{minipage}{5.5in}
+\RepresentativeORFRow{a}{5121}{5121}{44.96}
+{catalog_pair_1_J2017+0603_J2317+1439_angular_white.pdf}
+\smallskip
+\RepresentativeORFRow{b}{1725}{3712}{31.13}
+  {catalog_pair_2_J1730-2304_J1713+0747_angular_white.pdf}
+\smallskip
+\RepresentativeORFRow{c}{1347}{1351}{54.73}
+  {catalog_pair_3_J2124-3358_J1744-1134_angular_white.pdf}
+\end{minipage}
+\end{document}
